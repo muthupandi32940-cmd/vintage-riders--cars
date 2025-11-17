@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<?php include 'db_connect.php'; ?>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vintage Riders - Find Your Dream Car</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  
+</head>
+<body>
+  <script src="script.js"></script>
+ <script>
+      // Only overlay box logic
+      function updateProfileOverlay() {
+        var username = localStorage.getItem('username') || sessionStorage.getItem('username');
+        var email = localStorage.getItem('userEmail') || sessionStorage.getItem('userEmail');
+        var profileDetails = document.getElementById('profile-details');
+        if (username) {
+          profileDetails.innerHTML =
+            '<p><strong>Username:</strong> ' + username + '</p>' +
+            (email ? '<p><strong>Email:</strong> ' + email + '</p>' : '') +
+            '<button id="overlayLogoutBtn" class="login-btn">Logout</button>';
+          document.getElementById('overlayLogoutBtn').onclick = function() {
+            localStorage.removeItem('username');
+            localStorage.removeItem('userEmail');
+            sessionStorage.removeItem('username');
+            sessionStorage.removeItem('userEmail');
+            updateProfileOverlay();
+            location.reload();
+          };
+        } else {
+          profileDetails.innerHTML =
+            '<p><strong>User:</strong> Guest</p>' +
+            '<button onclick="window.location.href=\'login.html\'" class="login-btn">Login Now</button>';
+        }
+      }
+      updateProfileOverlay();
+      </script>
+  <!-- Navbar -->
+  <nav>
+    <h1>Vintage Riders</h1>
+    <ul>
+        <li><img src="" alt=""></li>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="cars.html">Cars</a></li>
+      <li><a href="about.html">About</a></li> 
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html" class="cart-link">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+      <li><a href="#">       </a></li>
+    </ul>
+    <!-- Profile Icon -->
+      <!-- Removed navbar username/logout display -->
+      <div class="profile-container" tabindex="0" id="profileContainer">
+        <i class="fa-solid fa-circle-user profile-icon"></i>
+        <div class="profile-overlay" id="profileOverlay">
+          <div id="profile-details">
+            <!-- Content will be set by JS -->
+          </div>
+        </div>
+      </div>
+  </nav>
+
+  <!-- Hero Section with Video -->
+  <section class="home">
+    <!-- Background Video -->
+    <video autoplay muted loop playsinline class="bg-video">
+      <source src="INDEX VIDEO.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+
+    <!-- Overlay Content -->
+    <div class="home-content">
+      <h2>Find Your Dream Car</h2>
+      <p>Discover the latest cars, compare prices, and choose the best for you.</p>
+      <a href="cars.html" class="btn">Explore Cars</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+   
+
+    <div style="margin-bottom:10px; color: #f19d00;">
+      <strong>Support:</strong><br><br>
+      <a href="https://www.threads.com/@mr_automotive_enthusiast?xmt=AQF0iMdjTkrs8f-I-wLlxDPRGtlZPurTfU8wRFA2LaOWsm4" target="_blank" rel="noopener noreferrer"
+        style="margin:0 8px;display:inline-block;vertical-align:middle;">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram"
+          style="height:24px;width:24px;filter:invert(1);vertical-align:middle;">
+      </a>
+     
+      <a href="https://www.youtube.com/@automotiventhusiast/videos" target="_blank" rel="noopener noreferrer"
+        style="margin:0 8px;display:inline-block;vertical-align:middle;">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="YouTube"
+          style="height:24px;width:24px;filter:invert(1);vertical-align:middle;">
+      </a>
+      <a href="https://chat.whatsapp.com/HRyFU9krVOG8ubxdAQFIbl" target="_blank" rel="noopener noreferrer"
+        style="margin:0 8px;display:inline-block;vertical-align:middle;">
+        <i class="fa-brands fa-square-whatsapp" style="color: #fefefe; font-size: 2rem; vertical-align: middle;"></i>
+      </a><br><br><br>
+               <p>© 2025 vintage Riders. All Rights Reserved.</p>
+    </div>
+  </footer>
+      <script src="script.js"></script>
+      <script>updateProfileOverlay();</script>
+</body>
+  <script src="script.js"></script>
+  <script>
+  // Profile overlay open/close logic
+  const profileContainer = document.getElementById('profileContainer');
+  const profileOverlay = document.getElementById('profileOverlay');
+  let overlayOpen = false;
+
+  profileContainer.addEventListener('click', function(e) {
+    profileOverlay.style.display = 'block';
+    overlayOpen = true;
+    e.stopPropagation();
+  });
+
+  document.addEventListener('click', function(e) {
+    if (overlayOpen && !profileOverlay.contains(e.target) && !profileContainer.contains(e.target)) {
+      profileOverlay.style.display = 'none';
+      overlayOpen = false;
+    }
+  });
+
+  profileOverlay.addEventListener('click', function(e) {
+    e.stopPropagation();
+  });
+  </script>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    if (typeof updateCartCount === "function") {
+      updateCartCount();
+    } else {
+      var cart = JSON.parse(localStorage.getItem("cart")) || [];
+      var cartCount = document.getElementById("cart-count");
+      if (cartCount) cartCount.innerText = cart.length;
+    }
+  });
+</script>
+</html>

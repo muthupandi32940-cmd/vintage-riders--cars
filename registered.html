@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Registration - Vintage Riders</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #f7f7f9; }
+    .register-section {
+      max-width: 500px;
+      margin: 60px auto 30px auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 16px #0001;
+      padding: 40px 30px 30px 30px;
+      text-align: center;
+    }
+    .register-section h2 {
+      color: #1976d2;
+      margin-bottom: 25px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+    .register-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .register-form input {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+    }
+    .register-form label {
+      text-align: left;
+      font-weight: 500;
+      color: #333;
+    }
+    .register-btn {
+      padding: 12px 32px;
+      font-size: 1.1rem;
+      background: #1976d2;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #1976d233;
+      transition: background 0.2s;
+    }
+    .register-btn:hover {
+      background: #0d47a1;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>Vintage Riders</h1>
+    <ul>
+      <li><img src="" alt=""></li>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cars.html">Cars</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html" class="cart-link">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+      <li><a href="#">       </a></li>
+    </ul>
+    <!-- Profile Icon -->
+    <div class="profile-container">
+      <i class="fa-solid fa-circle-user profile-icon"></i>
+      <div class="profile-overlay">
+        <div id="profile-details">
+          <p><strong>User:</strong> Guest</p>
+          <button onclick="window.location.href='login.html'" class="login-btn">Login Now</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <section class="register-section">
+    <h2>Car Registration</h2>
+    <div id="selected-car-img" style="margin-bottom:20px;"></div>
+    <form class="register-form" action="save_registered_form.php" method="POST" id="regForm">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required />
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required />
+      <label for="altphone">Alternate Phone Number</label>
+      <input type="tel" id="altphone" name="altphone" pattern="[0-9]{10}" required />
+      <label for="address">Address</label>
+      <input type="text" id="address" name="address" required />
+      <button type="submit" class="register-btn">Register</button>
+    </form>
+    <div id="successModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(0,0,0,0.4);z-index:9999;align-items:center;justify-content:center;">
+      <div style="background:#fff;padding:30px 40px;border-radius:10px;box-shadow:0 2px 18px #0002;text-align:center;font-size:1.2rem;color:#1976d2;position:relative;">
+        <span id="modalMsg">Registration successful!</span><br><br>
+        <button onclick="redirectToHome()" style="padding:10px 28px;background:#1976d2;color:#fff;border:none;border-radius:6px;font-size:1rem;cursor:pointer;">OK</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Display selected car image from cart
+    document.addEventListener("DOMContentLoaded", function() {
+      var cart = JSON.parse(localStorage.getItem("cart")) || [];
+      var imgDiv = document.getElementById("selected-car-img");
+      if (cart.length > 0 && imgDiv) {
+        imgDiv.innerHTML = cart.map(car =>
+          `<div style="display:inline-block;margin:10px;text-align:center;">
+            <img src="${car.image || 'car_placeholder.png'}" alt="${car.name}" style="max-width:140px;max-height:100px;border-radius:10px;border:2px solid #1976d2;box-shadow:0 2px 8px #0002;">
+            <div style="margin-top:6px;color:#1976d2;font-weight:600;">${car.name}</div>
+          </div>`
+        ).join('');
+      }
+
+      // Show popup if registration was successful
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('save') === 'success') {
+        showSuccessModal();
+      }
+    });
+
+    function showSuccessModal() {
+      let modal = document.createElement('div');
+      modal.style.position = 'fixed';
+      modal.style.top = 0;
+      modal.style.left = 0;
+      modal.style.width = '100vw';
+      modal.style.height = '100vh';
+      modal.style.background = 'rgba(0,0,0,0.4)';
+      modal.style.zIndex = 9999;
+      modal.style.display = 'flex';
+      modal.style.alignItems = 'center';
+      modal.style.justifyContent = 'center';
+      modal.innerHTML = `<div style="background:#fff;padding:30px 40px;border-radius:10px;box-shadow:0 2px 18px #0002;text-align:center;font-size:1.2rem;color:#1976d2;position:relative;">
+        <span>Successfully register!</span><br><br>
+        <button id="okBtn" style="padding:10px 28px;background:#1976d2;color:#fff;border:none;border-radius:6px;font-size:1rem;cursor:pointer;">OK</button>
+      </div>`;
+      document.body.appendChild(modal);
+      document.getElementById('okBtn').onclick = function() {
+        window.location.href = 'index.html';
+      };
+    }
+
+    // Remove JS interception so form submits to PHP
+    function redirectToHome() {
+      window.location.href = 'index.html';
+    }
+  </script>
+
+  <!-- Footer -->
+  <footer>
+    <div style="margin-bottom:10px; color: #f19d00;">
+      <strong>Support:</strong><br><br>
+      <a href="https://www.threads.com/@mr_automotive_enthusiast?xmt=AQF0iMdjTkrs8f-I-wLlxDPRGtlZPurTfU8wRFA2LaOWsm4" target="_blank" rel="noopener noreferrer" style="margin:0 8px;display:inline-block;vertical-align:middle;">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" style="height:24px;width:24px;filter:invert(1);vertical-align:middle;">
+      </a>
+      <a href="https://www.youtube.com/@automotiventhusiast/videos" target="_blank" rel="noopener noreferrer" style="margin:0 8px;display:inline-block;vertical-align:middle;">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="YouTube" style="height:24px;width:24px;filter:invert(1);vertical-align:middle;">
+      </a>
+      <a href="https://chat.whatsapp.com/HRyFU9krVOG8ubxdAQFIbl" target="_blank" rel="noopener noreferrer" style="margin:0 8px;display:inline-block;vertical-align:middle;">
+        <i class="fa-brands fa-square-whatsapp" style="color: #fefefe; font-size: 2rem; vertical-align: middle;"></i>
+      </a><br><br><br>
+      <p>© 2025 vintage Riders. All Rights Reserved.</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      if (typeof updateCartCount === "function") {
+        updateCartCount();
+      } else {
+        var cart = JSON.parse(localStorage.getItem("cart")) || [];
+        var cartCount = document.getElementById("cart-count");
+        if (cartCount) cartCount.innerText = cart.length;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Skoda Slavia - Car Details</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Segoe+UI:400,500,700&display=swap">
+  <style>
+    /* ...existing CSS remains unchanged... */
+    body { font-family: 'Segoe UI', sans-serif; background: #f7f7f9; margin: 0; color: #222; }
+    /* ...rest of your CSS remains unchanged... */
+    body { font-family: 'Segoe UI', sans-serif; background: #f7f7f9; margin: 0; color: #222; }
+    .navbar {
+      display: flex; align-items: center; gap: 28px;
+      padding: 0 32px; background: #fff; border-bottom: 1px solid #eee;
+      font-size: 17px; height: 56px;
+    }
+    .navbar a {
+      color: #444; text-decoration: none; padding: 8px 0; transition: color 0.2s;
+    }
+    .navbar a:hover, .navbar .active { color: #d32f2f; font-weight: 500; }
+    .container {
+      max-width: 1100px; margin: 32px auto; background: #fff; border-radius: 18px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06); padding: 28px 32px; display: flex; gap: 32px; align-items: flex-start;
+    }
+    .car-img { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; }
+    .car-img img { width: 370px; max-width: 100%; border-radius: 10px; background: #f5f5f5; }
+    .car-img-actions { display: flex; gap: 18px; margin-top: 18px; }
+    .car-img-actions button {
+      background: none; border: none; color: #444; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 6px; transition: background 0.2s;
+    }
+    .car-img-actions button:hover { background: #f2f2f2; }
+    .carousel-container, .gallery-container {
+      margin-top: 18px;
+      width: 100%;
+      overflow-x: auto;
+      background: #f7f7fa;
+      border-radius: 10px;
+      padding: 12px 0;
+      display: none;
+    }
+    .carousel, .gallery {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 0 8px;
+      min-width: 400px;
+    }
+    .carousel img, .gallery img {
+      width: 110px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border 0.2s;
+      background: #fff;
+    }
+    .carousel img.active { border: 2px solid #d32f2f; }
+    .gallery img.active { border: 2px solid #1976d2; }
+    .car-details { flex: 1.2; }
+    .selectors { display: flex; gap: 16px; margin-bottom: 12px; }
+    .selector-group { display: flex; flex-direction: column; gap: 3px; }
+    .selector-label { font-size: 14px; color: #888; }
+    select {
+      padding: 7px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; background: #fafafa;
+    }
+    .price-row { font-size: 22px; font-weight: 600; margin: 12px 0 4px 0; color: #d32f2f; }
+    .price-breakup { font-size: 14px; color: #1976d2; text-decoration: underline; cursor: pointer; margin-left: 8px; }
+    .onroad { font-size: 14px; color: #666; margin-bottom: 10px; }
+    .emi-box {
+      background: #f7f7fa; border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; gap: 18px; margin-bottom: 18px;
+      font-size: 15px;
+    }
+    .emi-main { font-weight: 500; color: #222; }
+    .emi-calc-link { color: #1976d2; text-decoration: underline; font-size: 14px; margin-left: 8px; cursor: pointer; }
+    .emi-btn {
+      background: #fff; color: #1976d2; border: 1px solid #1976d2; border-radius: 6px; padding: 7px 18px; font-size: 15px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .emi-btn:hover { background: #e3f0ff; }
+    .festive-btn {
+      width: 100%; background: #d32f2f; color: #fff; border: none; border-radius: 8px;
+      padding: 15px 0; font-size: 18px; font-weight: 500; margin-top: 10px; cursor: pointer; transition: background 0.2s;
+    }
+    .festive-btn:hover { background: #b71c1c; }
+    .color-boxes{display:flex;gap:20px;margin-top:15px;}
+    .color-box{
+      width:40px;height:40px;border-radius:50%;
+      box-shadow:0 3px 6px rgba(0,0,0,0.08);cursor:pointer;
+      border:3px solid transparent;transition:0.3s;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .color-box:hover{transform:scale(1.1);}
+    .active-color{border-color:#d32f2f;}
+    @media (max-width: 900px) {
+      .container { flex-direction: column; padding: 18px 8px; gap: 18px; }
+      .car-img img { width: 100%; }
+    }
+    @media (max-width: 600px) {
+      .navbar { font-size: 15px; gap: 10px; padding: 0 6px; }
+      .container { padding: 8px 2px; }
+      .car-img img { width: 100%; }
+      .carousel img, .gallery img { width: 80px; height: 50px; }
+      .color-box{width:30px;height:30px;}
+    }
+    .hero{
+      padding:32px 40px 24px 40px;background:#f9f9f9;text-align:left;
+      border-bottom:1px solid #eee;
+    }
+    .hero h1{font-size:36px;color:#111;margin-bottom:10px;}
+    .hero p{color:#555;font-size:17px;max-width:800px;}
+    .ratings span{
+      margin-right:10px;font-size:15px;color:#555;background:#eee;
+      padding:4px 10px;border-radius:5px;display:inline-block;margin-top:10px;
+    }
+    .tabs{
+      display:flex;gap:20px;padding:12px 40px;background:#fff;
+      border-bottom:1px solid #ddd;overflow-x:auto;
+    }
+    .tabs a{
+      text-decoration:none;color:#555;font-weight:500;padding:7px 16px;
+      transition:all 0.3s;border-radius:5px;font-size:15px;
+    }
+    .tabs a:hover,.tabs a.active{
+      background:#d32f2f;color:#fff;
+    }
+    section h2{
+      font-size:24px;margin-bottom:15px;color:#222;
+    }
+    section p{max-width:800px;color:#555;}
+    table{width:100%;border-collapse:collapse;margin-top:15px;}
+    th,td{
+      padding:12px;border:1px solid #ddd;text-align:left;font-size:15px;
+    }
+    th{background:#f5f5f5;}
+    .section-buttons{margin-top:18px;}
+    .section-buttons button{margin-bottom:8px;}
+    footer{
+      text-align:center;padding:20px;background:#094db1;
+      font-size:14px;color:#000000;
+    }
+  </style>
+</head>
+<body>
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Skoda Slavia</h1>
+    <p>
+      The Skoda Slavia is a premium sedan, known for its elegant European design, powerful TSI engines, advanced features, and robust build quality. Experience comfort, safety, and performance with the Slavia.
+    </p>
+    <div class="ratings">
+      <span>⭐ 4.7 Expert Rating</span>
+      <span>⭐ 4.6 User Rating (2,900)</span>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <a href="#overview" class="active">Overview</a>
+    <a href="#colours">Colours</a>
+    <a href="#variants">Variants</a>
+    <a href="#offers">Offers</a>
+    <a href="#brochures">Brochures</a>
+    <a href="#mileage">Mileage</a>
+    <a href="#reviews">User Reviews</a>
+    <a href="#news">News</a>
+  </div>
+
+  <!-- MAIN CAR INFO -->
+  <div class="container">
+    <div class="car-img">
+      <img id="carImage" src="https://imgd.aeplcdn.com/664x374/n/cw/ec/175951/slavia-exterior-right-front-three-quarter-10.png?isig=0&q=80" alt="Skoda Slavia Image">
+      <div class="car-img-actions">
+        <button title="Colours" id="coloursBtn"><span>🐾</span> Colours</button>
+        <button title="Images" id="imagesBtn"><span>🖼️</span> Images</button>
+        <button title="360 View" id="view360Btn"><span>🔄</span>  View</button>
+      </div>
+      <!-- 360 View Carousel -->
+      <div class="carousel-container" id="carousel-container">
+        <div class="carousel" id="carousel">
+          <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/175951/slavia-exterior-right-front-three-quarter-10.png?isig=0&q=80" alt="Skoda Slavia angle 1" class="active">
+          <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/175951/slavia-exterior-right-side-view.jpeg?isig=0&q=80" alt="Skoda Slavia angle 2">
+          <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/175951/slavia-exterior-right-rear-three-quarter.jpeg?isig=0&q=80" alt="Skoda Slavia angle 3">
+          <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/175951/slavia-exterior-left-side-view.jpeg?isig=0&q=80" alt="Skoda Slavia angle 4">
+          <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/186241/skoda-slavia-right-rear-three-quarter1.jpeg?isig=0&wm=1&q=80" alt="Skoda Slavia angle 5">
+           <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/186063/skoda-slavia-right-front-three-quarter0.jpeg?isig=0&q=80" alt="Skoda Slavia angle 3">
+        </div>
+      </div>
+      <!-- Images Gallery (hidden by default) -->
+      <div class="gallery-container" id="gallery-container">
+        <div class="gallery" id="gallery">
+          <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/175951/slavia-exterior-right-front-three-quarter-10.png?isig=0&q=80" alt="Skoda Slavia interior 1" class="active">
+          <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/175951/slavia-interior-front-row-seats.jpeg?isig=0&q=80" alt="Skoda Slavia interior 2">
+          <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/186191/skoda-slavia-front-seat-back-pockets3.jpeg?isig=0&q=80" alt="Skoda Slavia interior 3">
+          <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/175951/slavia-interior-steering-wheel-5.jpeg?isig=0&q=80" alt="Skoda Slavia interior 4">
+          <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/175951/slavia-interior-infotainment-system.jpeg?isig=0&q=80" alt="Skoda Slavia interior 5">
+           <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/186185/skoda-slavia-dashboard2.jpeg?isig=0&q=80" alt="Skoda Slavia interior 3">
+          <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/191575/skoda-slavia-sunroof-moonroof0.jpeg?isig=0&q=80" alt="Skoda Slavia interior 4">
+          <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/175951/slavia-interior-steering-wheel.jpeg?isig=0&q=80" alt="Skoda Slavia interior 5">
+           <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/175951/slavia-interior-gear-shifter-gear-shifter-stalk.jpeg?isig=0&q=80" alt="Skoda Slavia interior 3">
+          <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/175951/slavia-exterior-engine-shot.jpeg?isig=0&q=80" alt="Skoda Slavia interior 4">
+          <img src="https://imgd.aeplcdn.com/370x208/n/cw/ec/186241/skoda-slavia-wheel5.jpeg?isig=0&wm=1&q=80" alt="Skoda Slavia interior 5">
+        </div>
+      </div>
+      <!-- Colours Option (hidden by default, just for demo) -->
+      <div class="color-boxes" id="color-boxes" style="display:none;">
+        <div class="color-box active-color" style="background:#0649f2;border:1px solid #1e3bdc;" title="Candy White" data-img="https://imgd.aeplcdn.com/370x208/n/j5i6ihb_1872580.jpg?q=80"></div>
+        <div class="color-box" style="background:#000;" title="Carbon Steel" data-img="https://imgd.aeplcdn.com/370x208/n/tur6ihb_1872592.jpg?q=80"></div>
+        <div class="color-box" style="background:#ffffff;" title="Tornado Red" data-img="https://imgd.aeplcdn.com/370x208/n/f106ihb_1872570.jpg?q=80"></div>
+      </div>
+    </div>
+    <div class="car-details">
+      <div class="selectors">
+        <div class="selector-group">
+          <span class="selector-label">Variant</span>
+          <select id="variantSelect">
+            <option>Select Variant</option>
+            <option>Active 1.0 TSI MT</option>
+            <option>Ambition 1.0 TSI MT</option>
+            <option>Ambition 1.0 TSI AT</option>
+            <option>Style 1.0 TSI MT</option>
+            <option>Style 1.0 TSI AT</option>
+            <option>Style 1.5 TSI DSG</option>
+          </select>
+        </div>
+        <div class="selector-group">
+          <span class="selector-label">City</span>
+          <select id="citySelect">
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Bangalore</option>
+            <option>Chennai</option>
+          </select>
+        </div>
+      </div>
+      <div class="price-row">
+        Rs. <span id="priceRange">11.63 - 19.12 Lakh</span>
+        <span class="price-breakup" onclick="alert('Price breakup coming soon!')">View Price Breakup</span>
+      </div>
+      <div class="onroad">On-Road Price, <span id="cityName">Mumbai</span></div>
+      <div class="emi-box">
+        <span class="emi-main">EMI Rs. <span id="emiValue">17,600</span></span>
+        <span>For 5 Years</span>
+        <button class="emi-btn" onclick="alert('EMI Offers coming soon!')">Get EMI Offers</button>
+        <span class="emi-calc-link" onclick="alert('EMI Calculator coming soon!')">EMI Calculator</span>
+      </div>
+  <button class="festive-btn" id="addToCartBtn">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <h2>Overview</h2>
+    <p>
+      The Skoda Slavia is a premium sedan, featuring a sleek design, turbocharged TSI engines, advanced safety features, and a spacious, tech-rich cabin. Its dynamic performance and European build quality make it a top choice for sedan enthusiasts.
+    </p>
+  </section>
+
+  <!-- COLOURS -->
+  <section id="colours">
+    <h2>Available Colours</h2>
+    <div class="color-boxes" id="color-boxes-section">
+      <div class="color-box active-color" style="background:#053ee9;border:1px solid #087bf7;" title="Candy White" data-img="https://imgd.aeplcdn.com/370x208/n/j5i6ihb_1872580.jpg?q=80"></div>
+      <div class="color-box" style="background:#000;" title="Carbon Steel" data-img="https://imgd.aeplcdn.com/370x208/n/tur6ihb_1872592.jpg?q=80"></div>
+      <div class="color-box" style="background:#ffffff;" title="Tornado Red" data-img="https://imgd.aeplcdn.com/370x208/n/f106ihb_1872570.jpg?q=80"></div>
+    </div>
+  </section>
+
+  <!-- VARIANTS -->
+  <section id="variants">
+    <h2>Variants & Prices</h2>
+    <table>
+      <tr><th>Variant</th><th>Price</th></tr>
+      <tr><td>Active 1.0 TSI MT</td><td>₹ 11.63 Lakh</td></tr>
+      <tr><td>Ambition 1.0 TSI MT</td><td>₹ 13.38 Lakh</td></tr>
+      <tr><td>Ambition 1.0 TSI AT</td><td>₹ 14.68 Lakh</td></tr>
+      <tr><td>Style 1.0 TSI MT</td><td>₹ 15.81 Lakh</td></tr>
+      <tr><td>Style 1.0 TSI AT</td><td>₹ 17.11 Lakh</td></tr>
+      <tr><td>Style 1.5 TSI DSG</td><td>₹ 19.12 Lakh</td></tr>
+    </table>
+  </section>
+
+  <!-- OFFERS -->
+  <section id="offers">
+    <h2>Special Offers</h2>
+    <p>Get exclusive festive benefits, exchange bonuses, and low-interest EMI options when you book your Skoda Slavia today!</p>
+    <div class="section-buttons">
+      <button>Get Offers</button>
+    </div>
+  </section>
+
+  <!-- BROCHURES -->
+  <section id="brochures">
+    <h2>Brochures</h2>
+    <p>
+      Download the official Skoda Slavia brochure to explore all features, variants, and specifications in detail.
+    </p>
+    <div class="section-buttons">
+      <button>Download Brochure</button>
+    </div>
+  </section>
+
+  <!-- MILEAGE -->
+  <section id="mileage">
+    <h2>Mileage</h2>
+    <p>
+      The Skoda Slavia offers a mileage of up to 19.47 km/l (1.0 TSI) and 18.41 km/l (1.5 TSI), making it efficient and powerful for all your journeys.
+    </p>
+  </section>
+
+  <!-- USER REVIEWS -->
+  <section id="reviews">
+    <h2>User Reviews</h2>
+    <p><em>"Premium, powerful, and fun to drive. The best sedan in its class!"</em> - Rohan</p>
+    <p><em>"Great features, solid build, and smooth performance. Love my Slavia!"</em> - Meera</p>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <h2>Latest News</h2>
+    <p>
+      Skoda launches the new Slavia with updated design, advanced safety features, and enhanced technology for 2025.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Vintage Riders | Skoda Slavia |
+  </footer>
+
+  <script>
+    // Price/EMI logic
+    const variantSelect = document.getElementById('variantSelect');
+    const priceRange = document.getElementById('priceRange');
+    const emiValue = document.getElementById('emiValue');
+    const citySelect = document.getElementById('citySelect');
+    const cityName = document.getElementById('cityName');
+
+    const variantData = {
+      "Active 1.0 TSI MT": { price: "11.63 Lakh", emi: "17,600" },
+      "Ambition 1.0 TSI MT": { price: "13.38 Lakh", emi: "20,000" },
+      "Ambition 1.0 TSI AT": { price: "14.68 Lakh", emi: "22,000" },
+      "Style 1.0 TSI MT": { price: "15.81 Lakh", emi: "23,500" },
+      "Style 1.0 TSI AT": { price: "17.11 Lakh", emi: "25,000" },
+      "Style 1.5 TSI DSG": { price: "19.12 Lakh", emi: "27,800" }
+    };
+
+    variantSelect.addEventListener('change', function() {
+      const val = variantSelect.value;
+      if (variantData[val]) {
+        priceRange.textContent = variantData[val].price;
+        emiValue.textContent = variantData[val].emi;
+      } else {
+        priceRange.textContent = "11.63 - 19.12 Lakh";
+        emiValue.textContent = "17,600";
+      }
+    });
+
+    citySelect.addEventListener('change', function() {
+      cityName.textContent = citySelect.value;
+    });
+
+    // 360 view: click carousel image to set as main image
+    const carImage = document.getElementById("carImage");
+    const carouselImgs = document.querySelectorAll("#carousel img");
+    const galleryImgs = document.querySelectorAll("#gallery img");
+    const carouselContainer = document.getElementById("carousel-container");
+    const galleryContainer = document.getElementById("gallery-container");
+    const imagesBtn = document.getElementById("imagesBtn");
+    const view360Btn = document.getElementById("view360Btn");
+    const coloursBtn = document.getElementById("coloursBtn");
+    const colorBoxes = document.querySelectorAll("#color-boxes .color-box, #color-boxes-section .color-box");
+    const colorBoxesSection = document.getElementById("color-boxes-section");
+    const colorBoxesTop = document.getElementById("color-boxes");
+
+    // Show gallery on Images button, hide 360 view and colours
+    imagesBtn.addEventListener("click", () => {
+      galleryContainer.style.display = "block";
+      carouselContainer.style.display = "none";
+      colorBoxesTop.style.display = "none";
+      // Set main image to first gallery image
+      carImage.src = galleryImgs[0].src;
+      galleryImgs.forEach(i => i.classList.remove("active"));
+      galleryImgs[0].classList.add("active");
+    });
+
+    // Show 360 view on 360 View button, hide gallery and colours
+    view360Btn.addEventListener("click", () => {
+      carouselContainer.style.display = "block";
+      galleryContainer.style.display = "none";
+      colorBoxesTop.style.display = "none";
+      // Set main image to first carousel image
+      carImage.src = carouselImgs[0].src;
+      carouselImgs.forEach(i => i.classList.remove("active"));
+      carouselImgs[0].classList.add("active");
+    });
+
+    // Show colours on Colours button, hide gallery and 360 view
+    coloursBtn.addEventListener("click", () => {
+      colorBoxesTop.style.display = "flex";
+      galleryContainer.style.display = "none";
+      carouselContainer.style.display = "none";
+    });
+
+    // Default: show 360 view, hide gallery and colours
+    carouselContainer.style.display = "block";
+    galleryContainer.style.display = "none";
+    colorBoxesTop.style.display = "none";
+
+    // 360 view: click carousel image to set as main image
+    carouselImgs.forEach(img => {
+      img.addEventListener("click", () => {
+        carImage.src = img.src;
+        carouselImgs.forEach(i => i.classList.remove("active"));
+        img.classList.add("active");
+      });
+    });
+
+    // Gallery: click gallery image to set as main image
+    galleryImgs.forEach(img => {
+      img.addEventListener("click", () => {
+        carImage.src = img.src;
+        galleryImgs.forEach(i => i.classList.remove("active"));
+        img.classList.add("active");
+      });
+    });
+
+    // Colour change logic (both top and section)
+    colorBoxes.forEach(box => {
+      box.addEventListener("click", () => {
+        carImage.src = box.getAttribute("data-img");
+        colorBoxes.forEach(c => c.classList.remove("active-color"));
+        box.classList.add("active-color");
+      });
+    });
+
+    // Add to Cart logic
+    document.getElementById('addToCartBtn').addEventListener('click', function() {
+      const variant = variantSelect.value !== "Select Variant" ? variantSelect.value : "Default Variant";
+      const city = citySelect.value;
+      const carName = "Skoda Slavia";
+      const price = priceRange.textContent;
+      const image = carImage.src;
+
+      const cartItem = {
+        name: carName,
+        variant: variant,
+        city: city,
+        price: price,
+        image: image
+      };
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push(cartItem);
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      alert('Added to cart!');
+    });
+  </script>
+</body>
+</html>

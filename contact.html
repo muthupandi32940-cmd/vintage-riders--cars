@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vintage Riders- Contact</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #ffffff; }
+    .contact-hero {
+      background: linear-gradient(90deg, #1976d2 0%, #d32f2f 100%);
+      color: #fff;
+      padding: 40px 0 30px 0;
+      text-align: center;
+    }
+    .contact-hero h2 { font-size: 2.3rem; margin-bottom: 10px; }
+    .contact-hero p { font-size: 1.15rem; max-width: 600px; margin: 0 auto; }
+    .contact-content {
+      max-width: 600px;
+      margin: 40px auto 30px auto;
+      background: #0871f1;
+      border-radius: 14px;
+      box-shadow: 0 2px 16px #0001;
+      padding: 35px 30px 30px 30px;
+      text-align: left;
+    }
+    .contact-details {
+      margin-bottom: 30px;
+      font-size: 1.08rem;
+    }
+    .contact-details p {
+      margin: 10px 0;
+      color: #222;
+    }
+    .contact-details strong {
+      color: #1976d2;
+      margin-right: 8px;
+    }
+    .contact-form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #1976d2;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      border: 1px solid #bdbdbd;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: #f7f7f9;
+      transition: border 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border: 1.5px solid #1976d2;
+      outline: none;
+    }
+    .contact-form button {
+      background: linear-gradient(90deg, #1976d2 0%, #d32f2f 100%);
+      color: #fff;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 6px;
+      font-size: 1.08rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .contact-form button:hover {
+      background: linear-gradient(90deg, #d32f2f 0%, #1976d2 100%);
+    }
+    .map-embed {
+      margin-top: 30px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 8px #0001;
+    }
+    @media (max-width: 700px) {
+      .contact-content { padding: 18px 5vw; }
+      .map-embed { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <script src="script.js"></script>
+  <script>updateProfileOverlay();</script>
+  <!-- Navbar -->
+  <nav>
+    <h1>Vintage Riders</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cars.html">Cars</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="cart.html" class="cart-link">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+      <li><a href="#">    </a></li>
+    </ul>
+    <!-- Profile Icon -->
+    <div class="profile-container">
+      <i class="fa-solid fa-circle-user profile-icon"></i>
+       <div class="profile-overlay" id="profileOverlay">
+         <div id="profile-details">
+           <!-- Content will be set by JS -->
+         </div>
+       </div>
+    </div>
+  </nav>
+
+ <script src="script.js"></script>
+     
+  <!-- Contact Content -->
+  <section class="contact-content">
+    <div class="contact-details">
+      <p><strong>📧 Email:</strong> <a href="mailto:support@vintageriders.com">support@vintageriders.com</a></p>
+      <p><strong>☎️ Phone:</strong> <a href="tel:+919876543210">+91 98765 43210</a></p>
+      <p><strong>🏢 Address:</strong>  Sivakasi, Tamil Nadu, India</p>
+      <p><strong>⏰ Working Hours:</strong> Mon - Sat, 9:00 AM - 7:00 PM</p>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" name="name" placeholder="username" required />
+
+      <label for="email">Your Email</label>
+      <input type="email" id="email" name="email" placeholder="email" required />
+
+      <label for="message">Your Message</label>
+      <textarea id="message" name="message" rows="4" placeholder="message" required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+    
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div style="margin-bottom:10px; color: #f19d00;">
+      <strong>Support:</strong><br><br>
+      <a href="https://www.threads.com/@mr_automotive_enthusiast?xmt=AQF0iMdjTkrs8f-I-wLlxDPRGtlZPurTfU8wRFA2LaOWsm4" target="_blank" rel="noopener noreferrer" style="margin:0 8px;display:inline-block;vertical-align:middle;">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" style="height:24px;width:24px;filter:invert(1);vertical-align:middle;">
+      </a>
+      <a href="https://www.youtube.com/@automotiventhusiast/videos" target="_blank" rel="noopener noreferrer" style="margin:0 8px;display:inline-block;vertical-align:middle;">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="YouTube" style="height:24px;width:24px;filter:invert(1);vertical-align:middle;">
+      </a>
+      <a href="https://chat.whatsapp.com/HRyFU9krVOG8ubxdAQFIbl" target="_blank" rel="noopener noreferrer" style="margin:0 8px;display:inline-block;vertical-align:middle;">
+        <i class="fa-brands fa-square-whatsapp" style="color: #fefefe; font-size: 2rem; vertical-align: middle;"></i>
+      </a><br><br><br>
+      <p>© 2025 vintage Riders. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+
+    <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        message: document.getElementById('message').value
+      };
+      fetch('save_contact_message.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+      .then(res => {
+        if (res.ok) {
+          alert('Send message successfully, thank you for your message');
+          document.getElementById('contactForm').reset();
+        } else {
+          alert('Failed to send message. Try again later.');
+        }
+      });
+    });
+
+    // Cart count effect
+    document.addEventListener("DOMContentLoaded", function() {
+      var cart = JSON.parse(localStorage.getItem("cart")) || [];
+      var cartCount = document.getElementById("cart-count");
+      if (cartCount) cartCount.innerText = cart.length;
+    });
+
+    // Display username and email in overlay
+    function updateProfileDisplay() {
+      var username = localStorage.getItem('username') || sessionStorage.getItem('username');
+      var email = localStorage.getItem('userEmail') || sessionStorage.getItem('userEmail');
+      var usernameDisplay = document.getElementById('usernameDisplay');
+      var logoutBtn = document.getElementById('logoutBtn');
+      var profileDetails = document.getElementById('profile-details');
+      if (username) {
+        usernameDisplay.textContent = username;
+        logoutBtn.style.display = 'inline-block';
+        profileDetails.innerHTML =
+          '<p><strong>Username:</strong> ' + username + '</p>' +
+          (email ? '<p><strong>Email:</strong> ' + email + '</p>' : '') +
+          '<button id="overlayLogoutBtn" class="login-btn">Logout</button>';
+        document.getElementById('overlayLogoutBtn').onclick = function() {
+          localStorage.removeItem('username');
+          localStorage.removeItem('userEmail');
+          sessionStorage.removeItem('username');
+          sessionStorage.removeItem('userEmail');
+          updateProfileDisplay();
+          location.reload();
+        };
+      } else {
+        usernameDisplay.textContent = 'Guest';
+        logoutBtn.style.display = 'none';
+        profileDetails.innerHTML =
+          '<p><strong>User:</strong> Guest</p>' +
+          '<button onclick="window.location.href=\'login.html\'" class="login-btn">Login Now</button>';
+      }
+    }
+
+    document.getElementById('logoutBtn').onclick = function() {
+      localStorage.removeItem('username');
+      localStorage.removeItem('userEmail');
+      sessionStorage.removeItem('username');
+      sessionStorage.removeItem('userEmail');
+      updateProfileDisplay();
+      location.reload();
+    };
+
+    updateProfileDisplay();
+    </script>
+    <script>
+    // Display username if logged in
+    function updateProfileDisplay() {
+        var username = localStorage.getItem('username') || sessionStorage.getItem('username');
+        var usernameDisplay = document.getElementById('usernameDisplay');
+        var logoutBtn = document.getElementById('logoutBtn');
+        if (username) {
+            usernameDisplay.textContent = username;
+            logoutBtn.style.display = 'inline-block';
+        } else {
+            usernameDisplay.textContent = 'Guest';
+            logoutBtn.style.display = 'none';
+        }
+    }
+
+    // Logout function
+    document.getElementById('logoutBtn').onclick = function() {
+        localStorage.removeItem('username');
+        sessionStorage.removeItem('username');
+        updateProfileDisplay();
+        location.reload();
+    };
+
+    // Run on page load
+    updateProfileDisplay();
+    </script>
+</body>
+</html>

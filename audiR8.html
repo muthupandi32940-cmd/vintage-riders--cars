@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Audi R8 - Car Details</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Segoe+UI:400,500,700&display=swap">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #f7f7f9; margin: 0; color: #222; }
+    .navbar {
+      display: flex; align-items: center; gap: 28px;
+      padding: 0 32px; background: #fff; border-bottom: 1px solid #eee;
+      font-size: 17px; height: 56px;
+    }
+    .navbar a {
+      color: #444; text-decoration: none; padding: 8px 0; transition: color 0.2s;
+    }
+    .navbar a:hover, .navbar .active { color: #d32f2f; font-weight: 500; }
+    .container {
+      max-width: 1100px; margin: 32px auto; background: #fff; border-radius: 18px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06); padding: 28px 32px; display: flex; gap: 32px; align-items: flex-start;
+    }
+    .car-img { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; }
+    .car-img img { width: 370px; max-width: 100%; border-radius: 10px; background: #f5f5f5; }
+    .car-img-actions { display: flex; gap: 18px; margin-top: 18px; }
+    .car-img-actions button {
+      background: none; border: none; color: #444; font-size: 15px; cursor: pointer; display: flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 6px; transition: background 0.2s;
+    }
+    .car-img-actions button:hover { background: #f2f2f2; }
+    .carousel-container, .gallery-container {
+      margin-top: 18px;
+      width: 100%;
+      overflow-x: auto;
+      background: #f7f7fa;
+      border-radius: 10px;
+      padding: 12px 0;
+      display: none;
+    }
+    .carousel, .gallery {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 0 8px;
+      min-width: 400px;
+    }
+    .carousel img, .gallery img {
+      width: 110px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border 0.2s;
+      background: #fff;
+    }
+    .carousel img.active { border: 2px solid #d32f2f; }
+    .gallery img.active { border: 2px solid #1976d2; }
+    .car-details { flex: 1.2; }
+    .selectors { display: flex; gap: 16px; margin-bottom: 12px; }
+    .selector-group { display: flex; flex-direction: column; gap: 3px; }
+    .selector-label { font-size: 14px; color: #888; }
+    select {
+      padding: 7px 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 15px; background: #fafafa;
+    }
+    .price-row { font-size: 22px; font-weight: 600; margin: 12px 0 4px 0; color: #d32f2f; }
+    .price-breakup { font-size: 14px; color: #1976d2; text-decoration: underline; cursor: pointer; margin-left: 8px; }
+    .onroad { font-size: 14px; color: #666; margin-bottom: 10px; }
+    .emi-box {
+      background: #f7f7fa; border-radius: 10px; padding: 14px 18px; display: flex; align-items: center; gap: 18px; margin-bottom: 18px;
+      font-size: 15px;
+    }
+    .emi-main { font-weight: 500; color: #222; }
+    .emi-calc-link { color: #1976d2; text-decoration: underline; font-size: 14px; margin-left: 8px; cursor: pointer; }
+    .emi-btn {
+      background: #fff; color: #1976d2; border: 1px solid #1976d2; border-radius: 6px; padding: 7px 18px; font-size: 15px;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .emi-btn:hover { background: #e3f0ff; }
+    .festive-btn {
+      width: 100%; background: #d32f2f; color: #fff; border: none; border-radius: 8px;
+      padding: 15px 0; font-size: 18px; font-weight: 500; margin-top: 10px; cursor: pointer; transition: background 0.2s;
+    }
+    .festive-btn:hover { background: #b71c1c; }
+    .color-boxes{display:flex;gap:20px;margin-top:15px;}
+    .color-box{
+      width:40px;height:40px;border-radius:50%;
+      box-shadow:0 3px 6px rgba(0,0,0,0.08);cursor:pointer;
+      border:3px solid transparent;transition:0.3s;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .color-box:hover{transform:scale(1.1);}
+    .active-color{border-color:#d32f2f;}
+    @media (max-width: 900px) {
+      .container { flex-direction: column; padding: 18px 8px; gap: 18px; }
+      .car-img img { width: 100%; }
+    }
+    @media (max-width: 600px) {
+      .navbar { font-size: 15px; gap: 10px; padding: 0 6px; }
+      .container { padding: 8px 2px; }
+      .car-img img { width: 100%; }
+      .carousel img, .gallery img { width: 80px; height: 50px; }
+      .color-box{width:30px;height:30px;}
+    }
+    .hero{
+      padding:32px 40px 24px 40px;background:#f9f9f9;text-align:left;
+      border-bottom:1px solid #eee;
+    }
+    .hero h1{font-size:36px;color:#111;margin-bottom:10px;}
+    .hero p{color:#555;font-size:17px;max-width:800px;}
+    .ratings span{
+      margin-right:10px;font-size:15px;color:#555;background:#eee;
+      padding:4px 10px;border-radius:5px;display:inline-block;margin-top:10px;
+    }
+    .tabs{
+      display:flex;gap:20px;padding:12px 40px;background:#fff;
+      border-bottom:1px solid #ddd;overflow-x:auto;
+    }
+    .tabs a{
+      text-decoration:none;color:#555;font-weight:500;padding:7px 16px;
+      transition:all 0.3s;border-radius:5px;font-size:15px;
+    }
+    .tabs a:hover,.tabs a.active{
+      background:#d32f2f;color:#fff;
+    }
+    section h2{
+      font-size:24px;margin-bottom:15px;color:#222;
+    }
+    section p{max-width:800px;color:#555;}
+    table{width:100%;border-collapse:collapse;margin-top:15px;}
+    th,td{
+      padding:12px;border:1px solid #ddd;text-align:left;font-size:15px;
+    }
+    th{background:#f5f5f5;}
+    .section-buttons{margin-top:18px;}
+    .section-buttons button{margin-bottom:8px;}
+    footer{
+      text-align:center;padding:20px;background:#094db1;
+      font-size:14px;color:#000000;
+    }
+  </style>
+</head>
+<body>
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Audi R8</h1>
+    <p>
+      The Audi R8 is a high-performance sports car that blends breathtaking design, a luxurious cockpit, and a roaring V10 engine. Experience the thrill of German engineering and precision on every drive.
+    </p>
+    <div class="ratings">
+      <span>⭐ 4.8 Expert Rating</span>
+      <span>⭐ 4.7 User Rating (112)</span>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <a href="#overview" class="active">Overview</a>
+    <a href="#colours">Colours</a>
+    <a href="#variants">Variants</a>
+    <a href="#offers">Offers</a>
+    <a href="#brochures">Brochures</a>
+    <a href="#mileage">Mileage</a>
+    <a href="#reviews">User Reviews</a>
+    <a href="#news">News</a>
+  </div>
+
+  <!-- MAIN CAR INFO -->
+  <div class="container">
+    <div class="car-img">
+      <img id="carImage" src="https://imgd.aeplcdn.com/640X480/vimages/202511/4226848_62319_1_1762259212899.jpg?qp=80&fit=true" alt="Audi R8 Image">
+      <div class="car-img-actions">
+        <button title="Colours" id="coloursBtn"><span>🐾</span> Colours</button>
+        <button title="Images" id="imagesBtn"><span>🖼️</span> Images</button>
+        <button title="360 View" id="view360Btn"><span>🔄</span>  View</button>
+      </div>
+      <!-- 360 View Carousel -->
+      <div class="carousel-container" id="carousel-container">
+        <div class="carousel" id="carousel">
+          <img src="https://imgd.aeplcdn.com/640X480/vimages/202511/4226848_62319_2_1762259213107.jpg?qp=80&fit=true" alt="Audi R8 angle 1" class="active">
+          <img src="https://imgd.aeplcdn.com/640X480/vimages/202511/4226848_62319_5_1762259213488.jpg?qp=80&fit=true" alt="Audi R8 angle 2">
+          <img src="https://imgd.aeplcdn.com/640X480/vimages/202511/4226848_62319_4_1762259213342.jpg?qp=80&fit=true" alt="Audi R8 angle 3">
+          <img src="https://imgd.aeplcdn.com/640X480/vimages/202511/4226848_62319_6_1762259213629.jpg?qp=80&fit=true" alt="Audi R8 angle 4">
+          <img src="https://imgd.aeplcdn.com/664x374/cw/ec/23939/Audi-R8-Right-Rear-Three-Quarter-75547.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 angle 5">
+          <img src="https://imgd.aeplcdn.com/664x374/cw/ec/23939/Audi-R8-Rear-view-75544.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 angle 6">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/33821/Audi-R8-Exterior-124238.jpg?wm=1&q=80" alt="Audi R8 angle 7">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/33821/Audi-R8-Exterior-124237.jpg?wm=1&q=80" alt="Audi R8 angle 8">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Logo-75552.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 angle 9">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Engine-Bay-75606.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 angle 10">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Badges-75554.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 angle 11">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Right-Front-Three-Quarter-75684.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 angle 12">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Right-Front-Three-Quarter-75668.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 angle 13">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Right-Rear-Three-Quarter-75547.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 angle 14">
+        </div>
+      </div>
+      <!-- Images Gallery (hidden by default) -->
+      <div class="gallery-container" id="gallery-container">
+        <div class="gallery" id="gallery">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/33821/Audi-R8-Exterior-124262.jpg?wm=1&q=80" alt="Audi R8 interior 1" class="active">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/33821/Audi-R8-Exterior-124184.jpg?wm=1&q=80" alt="Audi R8 interior 2">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Engine-Bay-75607.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 3">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Engine-Bay-75606.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 4">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Right-Side-75621.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 5">
+           <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Steering-Mounted-Audio-Controls-75637.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 6">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Steering-Mounted-Audio-Controls-75636.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 7">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Interior-75651.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 8">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Interior-75646.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 9">
+           <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-frontseats-75659.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 10">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Interior-75656.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 11">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Instrument-Panel-75634.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 12">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Instrument-Panel-75563.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 13">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Instrument-Panel-75559.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 14">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Instrument-Panel-75556.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 15">
+           <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Interior-75647.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 16">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Interior-75642.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 17">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Headlamps-75599.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 18">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Rear-view-75614.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 19">
+          <img src="https://imgd.aeplcdn.com/370x208/cw/ec/23939/Audi-R8-Rear-view-75612.jpg?v=201711021421&wm=1&q=80" alt="Audi R8 interior 20">
+        </div>
+      </div>
+      <!-- Colours Option (hidden by default, just for demo) -->
+      <div class="color-boxes" id="color-boxes" style="display:none;">
+        <div class="color-box active-color" style="background:#000;" title="Black" data-img="https://imgd.aeplcdn.com/370x208/n/x6ece5a_1435595.jpg?q=80"></div>
+        <div class="color-box" style="background:#fff;border:1px solid #ccc;" title="White" data-img="https://imgd.aeplcdn.com/370x208/n/4kdce5a_1435594.jpg?q=80"></div>
+        <div class="color-box" style="background:#e30613;" title="Red" data-img="https://imgd.aeplcdn.com/370x208/n/1a0ce5a_1435590.jpg?q=80"></div>
+        <div class="color-box" style="background:#1976d2;" title="Blue" data-img="https://imgd.aeplcdn.com/370x208/n/kqfce5a_1435597.jpg?q=80"></div>
+        <div class="color-box" style="background:#888;" title="Grey" data-img="https://imgd.aeplcdn.com/370x208/n/96ace5a_1435591.jpg?q=80"></div>
+      </div>
+    </div>
+    <div class="car-details">
+      <div class="selectors">
+        <div class="selector-group">
+          <span class="selector-label">Variant</span>
+          <select id="variantSelect">
+            <option>Select Variant</option>
+            <option>R8 V10 Coupe</option>
+            <option>R8 V10 Plus</option>
+            <option>R8 V10 Performance</option>
+            <option>R8 V10 Spyder</option>
+          </select>
+        </div>
+        <div class="selector-group">
+          <span class="selector-label">City</span>
+          <select id="citySelect">
+            <option>Mumbai</option>
+            <option>Delhi</option>
+            <option>Bangalore</option>
+            <option>Chennai</option>
+          </select>
+        </div>
+      </div>
+      <div class="price-row">
+        Rs. <span id="priceRange">2.72 - 2.90 Crore</span>
+        <span class="price-breakup" onclick="alert('Price breakup coming soon!')">View Price Breakup</span>
+      </div>
+      <div class="onroad">On-Road Price, <span id="cityName">Mumbai</span></div>
+      <div class="emi-box">
+        <span class="emi-main">EMI Rs. <span id="emiValue">3,10,000</span></span>
+        <span>For 5 Years</span>
+        <button class="emi-btn" onclick="alert('EMI Offers coming soon!')">Get EMI Offers</button>
+        <span class="emi-calc-link" onclick="alert('EMI Calculator coming soon!')">EMI Calculator</span>
+      </div>
+      <button id="addToCartBtn"
+        style="
+          width: 100%;
+          background: linear-gradient(90deg, #d32f2f 0%, #ff5252 100%);
+          color: #fff;
+          border: none;
+          border-radius: 8px;
+          padding: 15px 0;
+          font-size: 18px;
+          font-weight: 500;
+          margin-top: 10px;
+          cursor: pointer;
+          transition: background 0.2s;
+          box-shadow: 0 2px 8px #d32f2f33;
+        "
+        onmouseover="this.style.background='#b71c1c'"
+        onmouseout="this.style.background='linear-gradient(90deg, #d32f2f 0%, #ff5252 100%)'">
+        Add to Cart
+      </button>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <section id="overview">
+    <h2>Overview</h2>
+    <p>
+      The Audi R8 is a supercar icon, offering a naturally aspirated V10 engine, quattro all-wheel drive, and a lightweight chassis. Its aggressive styling and luxurious interior make it a dream for enthusiasts and collectors alike.
+    </p>
+  </section>
+
+  <!-- COLOURS -->
+  <section id="colours">
+    <h2>Available Colours</h2>
+    <div class="color-boxes" id="color-boxes-section">
+      <div class="color-box active-color" style="background:#000;" title="Black" data-img="https://imgd.aeplcdn.com/370x208/n/x6ece5a_1435595.jpg?q=80"></div>
+      <div class="color-box" style="background:#fff;border:1px solid #ccc;" title="White" data-img="https://imgd.aeplcdn.com/370x208/n/4kdce5a_1435594.jpg?q=80"></div>
+      <div class="color-box" style="background:#e30613;" title="Red" data-img="https://imgd.aeplcdn.com/370x208/n/1a0ce5a_1435590.jpg?q=80"></div>
+      <div class="color-box" style="background:#1976d2;" title="Blue" data-img="https://imgd.aeplcdn.com/370x208/n/kqfce5a_1435597.jpg?q=80"></div>
+      <div class="color-box" style="background:#888;" title="Grey" data-img="https://imgd.aeplcdn.com/370x208/n/96ace5a_1435591.jpg?q=80"></div>
+    </div>
+  </section>
+
+  <!-- VARIANTS -->
+  <section id="variants">
+    <h2>Variants & Prices</h2>
+    <table>
+      <tr><th>Variant</th><th>Price</th></tr>
+      <tr><td>R8 V10 Coupe</td><td>₹ 2.72 Crore</td></tr>
+      <tr><td>R8 V10 Plus</td><td>₹ 2.80 Crore</td></tr>
+      <tr><td>R8 V10 Performance</td><td>₹ 2.90 Crore</td></tr>
+      <tr><td>R8 V10 Spyder</td><td>₹ 2.85 Crore</td></tr>
+    </table>
+  </section>
+
+  <!-- OFFERS -->
+  <section id="offers">
+    <h2>Special Offers</h2>
+    <p>Get exclusive festive benefits, exchange bonuses, and low-interest EMI options when you book your Audi R8 today!</p>
+    <div class="section-buttons">
+      <button>Get Offers</button>
+    </div>
+  </section>
+
+  <!-- BROCHURES -->
+  <section id="brochures">
+    <h2>Brochures</h2>
+    <p>
+      Download the official Audi R8 brochure to explore all features, variants, and specifications in detail.
+    </p>
+    <div class="section-buttons">
+      <button>Download Brochure</button>
+    </div>
+  </section>
+
+  <!-- MILEAGE -->
+  <section id="mileage">
+    <h2>Mileage</h2>
+    <p>
+      The Audi R8 offers an impressive mileage of 6.7 km/l, focusing on performance and thrill for every drive.
+    </p>
+  </section>
+
+  <!-- USER REVIEWS -->
+  <section id="reviews">
+    <h2>User Reviews</h2>
+    <p><em>"Unmatched performance and style. The V10 roar is addictive!"</em> - Arjun</p>
+    <p><em>"A true supercar experience, both on the road and track."</em> - Sneha</p>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <h2>Latest News</h2>
+    <p>
+      Audi unveils the 2025 R8 with enhanced aerodynamics, new color options, and advanced driver assistance features.
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Vintage Riders | Audi R8 |
+  </footer>
+
+  <script>
+    // Price/EMI logic
+    const variantSelect = document.getElementById('variantSelect');
+    const priceRange = document.getElementById('priceRange');
+    const emiValue = document.getElementById('emiValue');
+    const citySelect = document.getElementById('citySelect');
+    const cityName = document.getElementById('cityName');
+
+    const variantData = {
+      "R8 V10 Coupe": { price: "2.72 Crore", emi: "3,10,000" },
+      "R8 V10 Plus": { price: "2.80 Crore", emi: "3,20,000" },
+      "R8 V10 Performance": { price: "2.90 Crore", emi: "3,35,000" },
+      "R8 V10 Spyder": { price: "2.85 Crore", emi: "3,25,000" }
+    };
+
+    variantSelect.addEventListener('change', function() {
+      const val = variantSelect.value;
+      if (variantData[val]) {
+        priceRange.textContent = variantData[val].price;
+        emiValue.textContent = variantData[val].emi;
+      } else {
+        priceRange.textContent = "2.72 - 2.90 Crore";
+        emiValue.textContent = "3,10,000";
+      }
+    });
+
+    citySelect.addEventListener('change', function() {
+      cityName.textContent = citySelect.value;
+    });
+
+    // 360 view: click carousel image to set as main image
+    const carImage = document.getElementById("carImage");
+    const carouselImgs = document.querySelectorAll("#carousel img");
+    const galleryImgs = document.querySelectorAll("#gallery img");
+    const carouselContainer = document.getElementById("carousel-container");
+    const galleryContainer = document.getElementById("gallery-container");
+    const imagesBtn = document.getElementById("imagesBtn");
+    const view360Btn = document.getElementById("view360Btn");
+    const coloursBtn = document.getElementById("coloursBtn");
+    const colorBoxes = document.querySelectorAll("#color-boxes .color-box, #color-boxes-section .color-box");
+    const colorBoxesSection = document.getElementById("color-boxes-section");
+    const colorBoxesTop = document.getElementById("color-boxes");
+
+    // Show gallery on Images button, hide 360 view and colours
+    imagesBtn.addEventListener("click", () => {
+      galleryContainer.style.display = "block";
+      carouselContainer.style.display = "none";
+      colorBoxesTop.style.display = "none";
+      // Set main image to first gallery image
+      carImage.src = galleryImgs[0].src;
+      galleryImgs.forEach(i => i.classList.remove("active"));
+      galleryImgs[0].classList.add("active");
+    });
+
+    // Show 360 view on 360 View button, hide gallery and colours
+    view360Btn.addEventListener("click", () => {
+      carouselContainer.style.display = "block";
+      galleryContainer.style.display = "none";
+      colorBoxesTop.style.display = "none";
+      // Set main image to first carousel image
+      carImage.src = carouselImgs[0].src;
+      carouselImgs.forEach(i => i.classList.remove("active"));
+      carouselImgs[0].classList.add("active");
+    });
+
+    // Show colours on Colours button, hide gallery and 360 view
+    coloursBtn.addEventListener("click", () => {
+      colorBoxesTop.style.display = "flex";
+      galleryContainer.style.display = "none";
+      carouselContainer.style.display = "none";
+    });
+
+    // Default: show 360 view, hide gallery and colours
+    carouselContainer.style.display = "block";
+    galleryContainer.style.display = "none";
+    colorBoxesTop.style.display = "none";
+
+    // 360 view: click carousel image to set as main image
+    carouselImgs.forEach(img => {
+      img.addEventListener("click", () => {
+        carImage.src = img.src;
+        carouselImgs.forEach(i => i.classList.remove("active"));
+        img.classList.add("active");
+      });
+    });
+
+    // Gallery: click gallery image to set as main image
+    galleryImgs.forEach(img => {
+      img.addEventListener("click", () => {
+        carImage.src = img.src;
+        galleryImgs.forEach(i => i.classList.remove("active"));
+        img.classList.add("active");
+      });
+    });
+
+    // Colour change logic (both top and section)
+    colorBoxes.forEach(box => {
+      box.addEventListener("click", () => {
+        carImage.src = box.getAttribute("data-img");
+        colorBoxes.forEach(c => c.classList.remove("active-color"));
+        box.classList.add("active-color");
+      });
+    });
+
+    // Add to Cart functionality for Audi R8
+    document.getElementById("addToCartBtn").onclick = function() {
+      const carDetails = {
+        id: 2,
+        name: "Audi R8",
+        brand: "Audi",
+        price: 27200000,
+        image: "Audi-R8.png",
+        page: "audiR8.html"
+      };
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(carDetails);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      alert(carDetails.name + " added to cart!");
+      // Optionally update cart count if present
+      if (document.getElementById("cart-count")) {
+        document.getElementById("cart-count").innerText = cart.length;
+      }
+    };
+  </script>
+</body>
+</html>

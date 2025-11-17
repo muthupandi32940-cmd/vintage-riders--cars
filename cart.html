@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vintage Riders - Cart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #f7f7f9; }
+    .cart-section {
+      max-width: 600px;
+      margin: 50px auto 30px auto;
+      background: rgb(255, 253, 253);
+      border-radius: 16px;
+      box-shadow: 0 2px 16px #0001;
+      padding: 40px 30px 30px 30px;
+      text-align: center;
+    }
+    .cart-section h2 {
+      color: #1976d2;
+      margin-bottom: 25px;
+      font-size: 2rem;
+      letter-spacing: 1px;
+    }
+    #cart-items {
+      margin-bottom: 25px;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0871f1;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 6px #0001;
+      transition: box-shadow 0.2s;
+    }
+    .cart-item:hover {
+      box-shadow: 0 2px 12px #1976d233;
+    }
+    .cart-item-info {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .cart-item img {
+      width: 70px;
+      height: 45px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1.5px solid #1976d2;
+      background: #fff;
+    }
+    .cart-item-details {
+      text-align: left;
+    }
+    .cart-item-details h4 {
+      margin: 0 0 3px 0;
+      font-size: 1.08rem;
+      color: #d32f2f;
+    }
+    .cart-item-details p {
+      margin: 0;
+      color: #222;
+      font-size: 1rem;
+    }
+    .remove-btn {
+      background: #d32f2f;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .remove-btn:hover {
+      background: #b71c1c;
+    }
+    #total-price {
+      font-size: 1.25rem;
+      color: #1976d2;
+      margin: 18px 0 28px 0;
+      font-weight: 600;
+    }
+    #pay-btn {
+      background: linear-gradient(90deg, #1976d2 0%, #d32f2f 100%);
+      color: #fff;
+      border: none;
+      padding: 14px 38px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s;
+      box-shadow: 0 2px 8px #1976d233;
+      margin-bottom: 10px;
+    }
+    #pay-btn:hover {
+      background: linear-gradient(90deg, #d32f2f 0%, #1976d2 100%);
+      box-shadow: 0 4px 16px #1976d244;
+    }
+    .empty-cart {
+      color: #888;
+      font-size: 1.1rem;
+      margin: 30px 0;
+    }
+    .footer-support {
+      margin-bottom: 10px;
+      color: #f19d00;
+      text-align: center;
+    }
+    .footer-icon {
+      margin: 0 8px;
+      display: inline-block;
+      vertical-align: middle;
+      height: 24px;
+      width: 24px;
+      filter: invert(1);
+    }
+    .fa-square-whatsapp.footer-icon {
+      color: #fefefe;
+      font-size: 2rem;
+      height: auto;
+      width: auto;
+      filter: none;
+    }
+    @media (max-width: 700px) {
+      .cart-section { padding: 18px 5vw; }
+      .cart-item img { width: 50px; height: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>Vintage Riders</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+       <li><a href="cars.html">Cars</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html"  class="active" class="cart-link">🛒 Cart </a></li>
+      <li><a href="#">     </a></li>
+    </ul>
+
+    <!-- Profile Icon -->
+    <div class="profile-container" tabindex="0">
+        <i class="fa-solid fa-circle-user profile-icon"></i>
+        <div class="profile-overlay" id="profileOverlay">
+          <div id="profile-details">
+            <!-- Content will be set by JS -->
+          </div>
+        </div>
+      </div>
+      <script src="script.js"></script>
+      <script>
+      // Only overlay box logic
+      function updateProfileOverlay() {
+        var username = localStorage.getItem('username') || sessionStorage.getItem('username');
+        var email = localStorage.getItem('userEmail') || sessionStorage.getItem('userEmail');
+        var profileDetails = document.getElementById('profile-details');
+        if (username) {
+          profileDetails.innerHTML =
+            '<p><strong>Username:</strong> ' + username + '</p>' +
+            (email ? '<p><strong>Email:</strong> ' + email + '</p>' : '') +
+            '<button id="overlayLogoutBtn" class="login-btn">Logout</button>';
+          document.getElementById('overlayLogoutBtn').onclick = function() {
+            localStorage.removeItem('username');
+            localStorage.removeItem('userEmail');
+            sessionStorage.removeItem('username');
+            sessionStorage.removeItem('userEmail');
+            updateProfileOverlay();
+            location.reload();
+          };
+        } else {
+          profileDetails.innerHTML =
+            '<p><strong>User:</strong> Guest</p>' +
+            '<button onclick="window.location.href=\'login.html\'" class="login-btn">Login Now</button>';
+        }
+      }
+      updateProfileOverlay();
+      </script>
+      
+      <script>
+      // Profile overlay open/close logic
+      const profileContainer = document.getElementById('profileContainer');
+      const profileOverlay = document.getElementById('profileOverlay');
+      let overlayOpen = false;
+
+      profileContainer.addEventListener('click', function(e) {
+          profileOverlay.style.display = 'block';
+          overlayOpen = true;
+          e.stopPropagation();
+      });
+
+      document.addEventListener('click', function(e) {
+          if (overlayOpen && !profileOverlay.contains(e.target) && !profileContainer.contains(e.target)) {
+              profileOverlay.style.display = 'none';
+              overlayOpen = false;
+          }
+      });
+
+      profileOverlay.addEventListener('click', function(e) {
+          e.stopPropagation();
+      });
+      </script>
+      <div class="profile-overlay">
+        <div id="profile-details">
+          <p><strong>User:</strong> Guest</p>
+          <button onclick="window.location.href='login.html'" class="login-btn">Login Now</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Cart Section -->
+  <section class="cart-section">
+    <h2>Your Cart</h2>
+      <div id="cart-items"></div>
+      <span id="total-price">Total: ₹0</span>
+    <a href="registered.html" style="text-decoration:none;">
+      <button style="margin-top:20px;padding:12px 32px;font-size:1.1rem;background:#1976d2;color:#fff;border:none;border-radius:8px;cursor:pointer;box-shadow:0 2px 8px #1976d233;transition:background 0.2s;">Registered</button>
+    </a>
+  </section>
+  <script>
+    // Removed old showCart logic; using loadCart from script.js
+  </script>
+
+  <footer>
+    <div class="footer-support">
+      <strong>Support:</strong><br><br>
+      <a href="https://www.threads.com/@mr_automotive_enthusiast?xmt=AQF0iMdjTkrs8f-I-wLlxDPRGtlZPurTfU8wRFA2LaOWsm4" target="_blank" rel="noopener noreferrer" title="Instagram">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" class="footer-icon">
+      </a>
+      <a href="https://www.youtube.com/@automotiventhusiast/videos" target="_blank" rel="noopener noreferrer" title="YouTube">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="YouTube" class="footer-icon">
+      </a>
+      <a href="https://chat.whatsapp.com/HRyFU9krVOG8ubxdAQFIbl" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+        <i class="fa-brands fa-square-whatsapp footer-icon"></i>
+      </a><br><br><br>
+      <p>© 2025 vintage Riders. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Use cart logic from script.js only
+    document.addEventListener("DOMContentLoaded", function() {
+      loadCart();
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>

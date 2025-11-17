@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vintage Riders - About</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { background: #ffffff; }
+    /* Navbar */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background-color: #0d6efd;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 50px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+}
+
+nav h1 {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  color: #ffcc00;
+}
+    /* About Section */
+    .about-hero {
+      background: linear-gradient(90deg, #d32f2f 0%, #1976d2 100%);
+      color: #ffffff;
+      padding: 4px 0 30px 0;
+      text-align: center;
+    }
+    .about-hero h2 { font-size: 2.5rem; margin-bottom: 10px; }
+    .about-hero p { font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+    .about-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+      align-items: flex-start;
+      margin: 40px auto 30px auto;
+      max-width: 1100px;
+      background: #0871f1;
+      border-radius: 14px;
+      box-shadow: 0 2px 16px #0001;
+      padding: 40px 30px;
+    }
+    .founders-section {
+      flex: 1 1 320px;
+      text-align: center;
+    }
+    .founders-list {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      align-items: center;
+    }
+    .founder-photo {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #1976d2;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 10px #0002;
+    }
+    .founder-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+      color: #d32f2f;
+    }
+    .founder-role {
+      font-size: 0.97rem;
+      color: #555;
+      margin-bottom: 7px;
+    }
+    .founder-bio {
+      font-size: 0.97rem;
+      color: #444;
+      margin-bottom: 0;
+    }
+    .company-section {
+      flex: 2 1 400px;
+    }
+    .company-section h3 {
+      color: #1976d2;
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+    .company-section ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px 0;
+    }
+    .company-section li {
+      margin-bottom: 7px;
+      font-size: 1.05rem;
+    }
+    .contact-section {
+      margin-top: 18px;
+      background: #f2f2f7;
+      padding: 18px 20px;
+      border-radius: 8px;
+      font-size: 1.07rem;
+      box-shadow: 0 1px 6px #0001;
+    }
+    .contact-section strong { color: #d32f2f; }
+    .about-values {
+      margin-top: 30px;
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .value-card {
+      background: #f7f7f9;
+      border-radius: 10px;
+      box-shadow: 0 1px 6px #0001;
+      padding: 18px 22px;
+      min-width: 210px;
+      text-align: center;
+      flex: 1 1 210px;
+    }
+    .value-card h4 {
+      color: #1976d2;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+    .value-card p {
+      font-size: 0.98rem;
+      color: #444;
+    }
+    @media (max-width: 900px) {
+      .about-content { flex-direction: column; padding: 30px 10px; }
+      .about-values { flex-direction: column; gap: 18px; }
+      .founders-list { flex-direction: column; }
+    }
+    
+    /* Profile Section */
+.profile-container {
+  position: absolute;
+  top: 10px;
+  right: 30px;
+  z-index: 100;
+}
+
+.profile-icon {
+  font-size: 2.2rem;
+  color: #f19d00;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.profile-icon:hover {
+  color:#094db1;
+}
+
+.profile-overlay {
+  display: none;
+  position: absolute;
+  top: 40px;
+  right: 0;
+  background: rgba(34,34,34,0.95);
+  color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  padding: 18px 28px;
+  min-width: 180px;
+  text-align: left;
+}
+
+.profile-container:hover .profile-overlay,
+.profile-container:focus-within .profile-overlay {
+  display: block;
+}
+
+.login-btn {
+  background: #f19d00;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 18px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top: 10px;
+  transition: background 0.2s;
+}
+
+.login-btn:hover {
+  background: #ff3838;
+}
+  </style>
+</head>
+<body>
+  <script src="script.js"></script>
+  <script>updateProfileOverlay();</script>
+  <!-- Navbar -->
+  <nav>
+    <h1>Vintage Riders</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="cars.html">Cars</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html" class="cart-link">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+      <li><a href="#">     </a></li>
+    </ul>
+
+    <!-- Profile Icon -->
+    <div class="profile-container" tabindex="0" id="profileContainer">
+      <i class="fa-solid fa-circle-user profile-icon"></i>
+      <div class="profile-overlay" id="profileOverlay">
+        <div id="profile-details">
+          <!-- Content will be set by JS -->
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- About Content -->
+  <section class="about-content">
+    <!-- Founders Section -->
+    <div class="founders-section">
+      <h3 style="color:#d32f2f;margin-bottom:18px;">Our Founders</h3>
+      <div class="founders-list">
+        <div>
+          <img src="founder1.jpeg" alt="Muthupandi B" class="founder-photo" />
+          <div class="founder-name">B.Muthupandi</div>
+          <div class="founder-role">Co-Founder & CEO</div>
+          <div class="founder-bio">
+            Visionary entrepreneur passionate about transforming car buying in India with technology and trust.
+          </div>
+        </div>
+        <div>
+          <img src="founder2.jpeg" alt="K.MEGANATHAN" class="founder-photo" />
+          <div class="founder-name">K.MEGANATHAN</div>
+          <div class="founder-role">Co-Founder & COO</div>
+          <div class="founder-bio">
+            Operations expert ensuring seamless customer experience and driving innovation at Vintage Riders.
+          </div>
+        </div>
+        <div>
+          <img src="founder3.jpeg" alt="V.MUTHUKUMAR" class="founder-photo" />
+          <div class="founder-name">V.MUTHUKUMAR</div>
+          <div class="founder-role">Co-Founder & CTO</div>
+          <div class="founder-bio">
+            Tech enthusiast leading the digital platform and product development for Vintage Riders.
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Company Section -->
+    <div class="company-section">
+      <h3>Who We Are</h3>
+      <ul>
+        <li>🚗 1000+ cars listed from top brands</li>
+        <li>⭐ Trusted by 50,000+ happy customers</li>
+        <li>🛠️ Expert reviews & unbiased comparisons</li>
+        <li>💡 Latest news, offers, and car launches</li>
+        <li>🔒 Secure, transparent, and hassle-free process</li>
+      </ul>
+      <div class="contact-section">
+        <strong>Contact Us:</strong><br>
+  
+        📧 Email: <a href="mailto:Vintageriders777@gmail.com">Vintageriders777@gmail.com</a><br>
+        ☎️ Phone: <a href="tel:+919629478234">+91 96294 78234</a><br>
+        🏢 Address: Sivakasi,Tamilnadu , India
+      </div>
+      <div class="about-values">
+        <div class="value-card">
+          <h4>Our Mission</h4>
+          <p>To make car buying simple, transparent, and enjoyable for everyone in India.</p>
+        </div>
+        <div class="value-card">
+          <h4>Our Vision</h4>
+          <p>To be India's most trusted and innovative automotive platform.</p>
+        </div>
+        <div class="value-card">
+          <h4>Our Values</h4>
+          <p>Integrity, Customer Focus, Innovation, and Excellence in everything we do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div style="margin-bottom:10px; color: #f19d00;">
+      <strong>Support:</strong><br><br>
+      <a href="https://www.threads.com/@mr_automotive_enthusiast?xmt=AQF0iMdjTkrs8f-I-wLlxDPRGtlZPurTfU8wRFA2LaOWsm4" target="_blank" rel="noopener noreferrer" style="margin:0 8px;display:inline-block;vertical-align:middle;">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/instagram.svg" alt="Instagram" style="height:24px;width:24px;filter:invert(1);vertical-align:middle;">
+      </a>
+      <a href="https://www.youtube.com/@automotiventhusiast/videos" target="_blank" rel="noopener noreferrer" style="margin:0 8px;display:inline-block;vertical-align:middle;">
+        <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/youtube.svg" alt="YouTube" style="height:24px;width:24px;filter:invert(1);vertical-align:middle;">
+      </a>
+      <a href="https://chat.whatsapp.com/HRyFU9krVOG8ubxdAQFIbl" target="_blank" rel="noopener noreferrer" style="margin:0 8px;display:inline-block;vertical-align:middle;">
+        <i class="fa-brands fa-square-whatsapp" style="color: #fefefe; font-size: 2rem; vertical-align: middle;"></i>
+      </a><br><br><br>
+      <p>© 2025 vintage Riders. All Rights Reserved.</p>
+    </div>
+  </footer>
+</body>
+       <script src="script.js"></script>
+       
+         
+  <script>
+  // Profile overlay open/close logic
+  const profileContainer = document.getElementById('profileContainer');
+  const profileOverlay = document.getElementById('profileOverlay');
+  let overlayOpen = false;
+
+  profileContainer.addEventListener('click', function(e) {
+    profileOverlay.style.display = 'block';
+    overlayOpen = true;
+    e.stopPropagation();
+  });
+
+  document.addEventListener('click', function(e) {
+    if (overlayOpen && !profileOverlay.contains(e.target) && !profileContainer.contains(e.target)) {
+      profileOverlay.style.display = 'none';
+      overlayOpen = false;
+    }
+  });
+
+  profileOverlay.addEventListener('click', function(e) {
+    e.stopPropagation();
+  });
+  </script>
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    var cart = JSON.parse(localStorage.getItem("cart")) || [];
+    var cartCount = document.getElementById("cart-count");
+    if (cartCount) cartCount.innerText = cart.length;
+  });
+</script>
+</html>
+        <!-- Removed navbar username/logout display -->
+      <script src="script.js"></script>
+      <script>updateProfileOverlay();</script>
+    <script src="script.js"></script>
+    <script>
+    // Display username if logged in
+    function updateProfileDisplay() {
+        var username = localStorage.getItem('username') || sessionStorage.getItem('username');
+        var usernameDisplay = document.getElementById('usernameDisplay');
+        var logoutBtn = document.getElementById('logoutBtn');
+        if (username) {
+            usernameDisplay.textContent = username;
+            logoutBtn.style.display = 'inline-block';
+        } else {
+            usernameDisplay.textContent = 'Guest';
+            logoutBtn.style.display = 'none';
+        }
+    }
+
+    // Logout function
+    document.getElementById('logoutBtn').onclick = function() {
+        localStorage.removeItem('username');
+        sessionStorage.removeItem('username');
+        updateProfileDisplay();
+        location.reload();
+    };
+
+    // Run on page load
+    updateProfileDisplay();
+    </script>
